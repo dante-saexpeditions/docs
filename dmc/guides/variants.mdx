@@ -1,0 +1,66 @@
+---
+title: "Variantes"
+description: "Lista lateral de variantes, búsqueda y variantes archivadas"
+---
+
+Cada servicio puede tener una o más **variantes**: combinaciones comerciales (tarifas, add-ons, etc.) con sus propios precios y descripciones.
+
+## Sección Variants (columna izquierda)
+
+Título de la sección: **Variants**
+
+### Contenido de cada variante
+
+| Elemento | Descripción |
+| -------- | ----------- |
+| **Add-on** | Badge con icono de sparkles — solo en variantes add-on (servicios regulares) |
+| Chip de estado | **Active**, **Inactive** o **Archived** |
+| Título | Nombre de la variante |
+| Código | Código interno (texto gris, debajo del título) |
+
+### Selección y estados visuales
+
+- **Clic** en una fila → la variante queda seleccionada y se abre el panel derecho.
+- **Hover** → fondo resaltado.
+- **Seleccionada** → fondo de selección persistente.
+- **Archived** → opacidad reducida (60 %).
+
+No hay selección automática al cargar la página.
+
+## Búsqueda de variantes
+
+Visible solo si el servicio tiene al menos una variante.
+
+| Propiedad | Valor |
+| --------- | ----- |
+| Placeholder | **Search by...** |
+| Coincidencias | Título, código interno, código DMC |
+
+Si no hay resultados: **No variants match the search.**
+
+## Variantes archivadas
+
+Botón con icono de filtro junto al buscador:
+
+| Estado del botón | Tooltip |
+| ---------------- | ------- |
+| Archivadas ocultas (predeterminado) | **Show archived** |
+| Archivadas visibles | **Hide archived** |
+
+Por defecto las variantes **Archived** no aparecen en la lista hasta que pulses **Show archived**.
+
+## Estados vacíos
+
+| Situación | Título | Mensaje |
+| --------- | ------ | ------- |
+| Servicio sin variantes | **No variants yet** | **This service has no variants.** |
+
+## Relación con las pestañas del panel
+
+| Tipo de variante | Pricing | Descriptions |
+| ---------------- | ------- | ------------ |
+| Regular (no add-on) | Sí | Sí |
+| Regular add-on | Sí | **Pestaña deshabilitada** |
+| Hotel | Sí (grid por habitación) | **Pestaña deshabilitada** |
+
+Tras seleccionar una variante, consulta [Precios](/dmc/guides/pricing) y, si aplica, [Descripciones](/dmc/guides/descriptions).

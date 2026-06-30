@@ -1,0 +1,80 @@
+---
+title: "Iniciar sesión"
+description: "Cómo acceder a la DMC App y cerrar sesión"
+---
+
+La DMC App requiere autenticación. Sin sesión activa, cualquier ruta protegida te redirige a la pantalla de login (`/login`).
+
+## Pantalla de login
+
+Al abrir la app verás:
+
+| Elemento | Texto en pantalla |
+| -------- | ----------------- |
+| Marca | Logo **ROKIT** + etiqueta **DMC** |
+| Email | Label y placeholder: **Email** |
+| Contraseña | Label y placeholder: **Password** |
+| Mostrar contraseña | Botón con `aria-label`: **Toggle password visibility** |
+| Acceso principal | Botón **LOGIN** |
+| Recuperar contraseña | Enlace **RESET PASSWORD** *(sin acción implementada aún)* |
+| Separador | **or** |
+| Google | **Sign in with Google** |
+| Pie | **Version** + número de versión de la app |
+
+## Iniciar sesión con email
+
+<Steps>
+  <Step title="Completa Email y Password">
+    El botón **LOGIN** permanece deshabilitado hasta que el formulario sea válido.
+  </Step>
+  <Step title="Pulsa LOGIN">
+    Verás `Authenticating user...` mientras se valida la sesión.
+  </Step>
+  <Step title="Entra a la app">
+    Si las credenciales son correctas, se abre el área segura. Usa **My Services** en el menú — la ruta `/secure` por defecto aún muestra una página en construcción.
+  </Step>
+</Steps>
+
+### Mensajes de validación (campos)
+
+| Campo | Mensaje |
+| ----- | ------- |
+| Email vacío | `Email is required` |
+| Email inválido | `Email address is invalid` |
+| Contraseña vacía | `Password is required` |
+| Contraseña corta | `Password must be at least 6 characters` |
+
+Si el login falla (credenciales incorrectas, error de red, etc.), la app muestra un aviso a través del manejador global de errores (toast).
+
+## Iniciar sesión con Google
+
+<Steps>
+  <Step title="Pulsa Sign in with Google">
+    Se abre el flujo OAuth de Google.
+  </Step>
+  <Step title="Autoriza la cuenta">
+    Tras elegir la cuenta Google, verás `Authenticating with Google...`.
+  </Step>
+  <Step title="Entra a la app">
+    Mismo comportamiento que el login con email: redirección al área segura.
+  </Step>
+</Steps>
+
+## Sesión expirada
+
+Si tu token de sesión caduca mientras usas la app, la sesión se limpia y se te redirige a `/login` sin mensaje adicional en pantalla.
+
+## Cerrar sesión
+
+<Steps>
+  <Step title="Haz clic en Log out">
+    Icono de salida en la barra superior (`aria-label`: **Log out**).
+  </Step>
+  <Step title="Confirma el cierre">
+    La sesión se elimina y vuelves a la pantalla de login.
+  </Step>
+</Steps>
+
+## RESET PASSWORD
+
+El botón **RESET PASSWORD** está visible pero **no ejecuta ninguna acción** en la versión actual. Para recuperar acceso, contacta al administrador de tu cuenta DMC.

@@ -1,0 +1,86 @@
+---
+title: "My Services"
+description: "Listado de servicios, filtros, búsqueda y ordenamiento"
+---
+
+**My Services** (`/secure/my-services`) es la pantalla principal de la DMC App. Muestra los servicios de producción vinculados a tu cuenta DMC.
+
+## Qué verás en cada fila
+
+| Elemento | Descripción |
+| -------- | ----------- |
+| Icono de tipo | Identifica Tour, Transfer, Flight, Multiday u Hotel |
+| **Name** | Nombre del servicio (negrita) |
+| Código de referencia | ID interno; muestra `-` si no hay valor |
+| Ubicación | Icono de pin + `{Destination} - {City}`; `-` si falta dato |
+| **Status** | Chip: **Active** o **Inactive** |
+
+Haz clic en **cualquier parte de la fila** para abrir el detalle del servicio.
+
+## Columnas del listado (escritorio)
+
+| Columna | Comportamiento |
+| ------- | -------------- |
+| *(icono)* | Tipo de servicio |
+| **Name** / **Name (A-Z)** / **Name (Z-A)** | Clic en el encabezado alterna el orden alfabético |
+| **Status** | Solo lectura |
+
+Las columnas **Last Modified** y **Modified By** existen en el código pero **no se muestran** en la interfaz actual.
+
+## Filtros (recargan el listado)
+
+Los tres filtros superiores aplican criterios en el servidor. Al cambiar cualquiera, la lista se vuelve a cargar.
+
+| Filtro | Placeholder | Búsqueda en el desplegable |
+| ------ | ----------- | -------------------------- |
+| **Type** | **All** | Sí — placeholder: `Search service type...` |
+| **City** | **All** | Sí — placeholder: `Search city...` |
+| **Status** | **All** | No |
+
+Opciones de **Status**: **All**, **Active**, **Inactive**.
+
+Si un desplegable no tiene coincidencias al buscar, verás **No results found**.
+
+<Info>
+  El filtro de estado a nivel servicio no incluye **Archived**. Las variantes archivadas se gestionan dentro del detalle del servicio.
+</Info>
+
+## Búsqueda (solo en la lista cargada)
+
+| Propiedad | Valor |
+| --------- | ----- |
+| Label | **Search** |
+| Placeholder | **Search by...** |
+| Ámbito | Nombre del servicio, código de referencia, texto de ubicación |
+
+La búsqueda es **local**: no dispara una nueva petición al servidor. Combínala con los filtros para acotar resultados.
+
+## Ordenamiento
+
+- Por defecto el listado se ordena por fecha de última modificación (descendente), aunque esa columna no es visible.
+- Puedes ordenar por nombre haciendo clic en el encabezado **Name**.
+
+## Estados vacíos
+
+| Situación | Título | Mensaje |
+| --------- | ------ | ------- |
+| Sin servicios en la cuenta | **No services found** | **You don't have any services yet.** |
+| Filtros o búsqueda sin coincidencias | **No services found** | **No services match your filters. Try adjusting your search or filter selections.** |
+
+Mientras carga la lista verás `Loading services...` (o `Loading service filters...` al cargar opciones de filtros). Durante la carga no se muestran los estados vacíos.
+
+## Ir al detalle
+
+<Steps>
+  <Step title="Localiza el servicio">
+    Usa filtros y **Search** si hace falta.
+  </Step>
+  <Step title="Haz clic en la fila">
+    Navegas a `/secure/my-services/service/:serviceId`.
+  </Step>
+  <Step title="Espera la carga">
+    Overlay: `Loading service...`
+  </Step>
+</Steps>
+
+Continúa en [Detalle de servicio](/dmc/guides/service-detail).

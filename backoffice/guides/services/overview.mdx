@@ -1,0 +1,58 @@
+---
+title: "Descripción general"
+description: "Catálogo de servicios, variantes y contenido comercial"
+---
+
+**Services** es el módulo principal del catálogo: tours, traslados, vuelos, programas multiday y hoteles, cada uno con **variantes** (combinaciones comerciales), **precios por periodo** y, cuando aplica, **descripciones de itinerario**.
+
+## Tipos de servicio
+
+| Tipo | Particularidad |
+| ---- | -------------- |
+| **Tour**, **Transfer**, **Flight** | Variantes regulares con precios por periodo |
+| **Multiday** | Duración en días; descripciones por día del itinerario |
+| **Hotel** | Estrellas del hotel; precios por tipo de habitación |
+
+## Origen del servicio
+
+| Origen | Significado |
+| ------ | ----------- |
+| **Internal** | Creado y gestionado desde Backoffice |
+| **DMC Managed** | Gestionado por el DMC en su app (Backoffice puede consultar/editar según permisos) |
+
+## Estructura
+
+```mermaid
+flowchart TD
+  Service[Servicio] --> Variant1[Variante]
+  Service --> Variant2[Variante]
+  Variant1 --> Pricing[Validity Periods and Pricing]
+  Variant1 --> Descriptions[Client Itinerary Descriptions]
+```
+
+Las descripciones de itinerario **no aplican** a hoteles ni a variantes add-on.
+
+## Qué puedes hacer
+
+| Nivel | Acciones |
+| ----- | -------- |
+| Listado | Buscar, filtrar, ordenar, cambiar estado, archivar, clonar a otro proveedor |
+| Servicio | Crear, editar datos generales, activar/desactivar |
+| Variante | Crear, editar, clonar, activar/desactivar, archivar |
+| Precios | Periodos de validez y tarifas (grid regular u hotel) |
+| Descripciones | Textos por día o segmento (servicios elegibles) |
+
+<Warning>
+  **Archive** en un servicio archiva también todas sus variantes. Es una acción terminal que pide confirmación.
+</Warning>
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Listado de servicios" icon="list" href="/backoffice/guides/services/list">
+    Filtros, búsqueda y acciones rápidas.
+  </Card>
+  <Card title="Detalle y variantes" icon="layer-group" href="/backoffice/guides/services/detail">
+    Información del servicio, variantes, precios y descripciones.
+  </Card>
+</CardGroup>

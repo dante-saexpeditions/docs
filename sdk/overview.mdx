@@ -1,0 +1,45 @@
+---
+title: "Overview"
+description: "What @saexpeditions/sdk is and who consumes it"
+---
+
+## What it is
+
+`@saexpeditions/sdk` centralizes code that would otherwise be duplicated across Rokitplace frontends:
+
+- **Domain vocabulary** — models, enums, DTOs, validation messages
+- **Cross-app infrastructure** — HTTP client, auth against `rokit-api`, global errors
+- **Shared UI building blocks** — loader, modal, toast, icons, theme types
+
+It is an **Angular-oriented library** (standalone components, services, interceptors) with a **`shared`** layer that can also be used outside Angular (e.g. backend or scripts) for types and validation.
+
+## Who consumes it
+
+| Consumer | Role |
+| -------- | ---- |
+| **rokit-bo** | Backoffice admin app |
+| **rokit-dmc** | DMC read-only app |
+| **rokit-qt** | QT app (in progress) |
+| **rokit-api** | Can reuse shared types/validation where applicable |
+
+Apps talk to **`rokit-api`** (REST). The SDK does **not** replace app-specific services such as `GeographyApiService` or `ServicesApiService`; those live in each app’s `src/app/data/` and use SDK primitives (`CustomHttp`, DTOs, enums).
+
+## How to import
+
+The package uses **secondary entry points** only. Do **not** import from `@saexpeditions/sdk` (root).
+
+```typescript
+import { User } from '@saexpeditions/sdk/shared';
+import { CustomHttp } from '@saexpeditions/sdk/data';
+import { authInterceptor } from '@saexpeditions/sdk/authentication';
+import { operationFailed } from '@saexpeditions/sdk/errors';
+import { LoaderComponent } from '@saexpeditions/sdk/web/loader';
+```
+
+## Local development
+
+Apps link the SDK via **yalc** during development: changes in `rokitplace-sdk` are built and pushed to linked consumers (`npm run dev` in the SDK repo).
+
+<Tip>
+  See [Entry points](/sdk/entry-points) for the full list of import paths.
+</Tip>

@@ -1,0 +1,57 @@
+---
+title: "Gestionar regiones"
+description: "Cómo crear una nueva región geográfica en Rokit Backoffice"
+---
+
+Una **región** agrupa destinos bajo un mismo ámbito geográfico (continente, macrozona, etc.). Antes de crear destinos, conviene tener creadas las regiones que vas a usar.
+
+## Crear una región
+
+<Steps>
+  <Step title="Abre Regions">
+    Ve a **Regions** desde el menú lateral.
+  </Step>
+  <Step title="Haz clic en Add New Region">
+    En el encabezado, pulsa el botón verde **Add New Region** (icono de globo).
+  </Step>
+  <Step title="Completa el formulario">
+    Se abre el modal **Add New Region** con un único campo:
+
+    | Campo | Obligatorio | Reglas |
+    | ----- | ----------- | ------ |
+    | **Enter Region Name** | Sí | Mínimo 3 caracteres, máximo 255 |
+
+    Ejemplos válidos: `Europe`, `North America`, `South America`.
+
+    <Tip>
+      Usa nombres claros y consistentes. Los destinos que crees después deberán elegir una de estas regiones en un selector.
+    </Tip>
+  </Step>
+  <Step title="Confirma">
+    Pulsa **Add Region**. Verás un indicador de carga mientras se guarda y, al terminar, el mensaje `Region created successfully`.
+
+    La nueva región queda disponible de inmediato en el selector de región al crear o editar destinos.
+  </Step>
+</Steps>
+
+## Cancelar la creación
+
+Si no quieres guardar, pulsa **Cancel** en el modal. No se aplicará ningún cambio.
+
+## Qué no puedes hacer hoy
+
+<AccordionGroup>
+  <Accordion title="Renombrar una región">
+    No hay formulario ni edición inline para cambiar el nombre de una región existente. Si el nombre es incorrecto, contacta al equipo de soporte o administración del sistema.
+  </Accordion>
+  <Accordion title="Eliminar una región">
+    La interfaz no ofrece eliminación de regiones. Esto evita romper destinos ya vinculados.
+  </Accordion>
+  <Accordion title="Ver un listado solo de regiones">
+    Las regiones no aparecen como filas independientes en la pantalla. Se listan dentro del selector al crear destinos y en la columna **Region** de cada destino.
+  </Accordion>
+</AccordionGroup>
+
+## Relación con destinos
+
+Cada destino debe tener **exactamente una** región asignada. Si acabas de crear una región y vas a dar de alta destinos, sigue la guía [Gestionar destinos](/backoffice/guides/regions/manage-destinations).

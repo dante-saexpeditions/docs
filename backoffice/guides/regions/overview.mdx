@@ -1,0 +1,126 @@
+---
+title: "Descripción general"
+description: "Qué es el módulo Regions, para qué sirve y cómo está organizada la geografía"
+---
+
+El módulo **Regions** te permite mantener la estructura geográfica que usa Rokitplace en servicios, cuentas y otras áreas del backoffice. Desde una sola pantalla puedes crear regiones, destinos y ciudades, y editar sus datos sin salir del listado.
+
+## ¿Para qué sirve?
+
+La geografía del catálogo se organiza en tres niveles:
+
+| Nivel | Descripción | Ejemplo |
+| ----- | ----------- | ------- |
+| **Region** | Agrupación geográfica amplia | South America, Europe |
+| **Destination** | Lugar turístico asociado a una región | Patagonia, Tuscany |
+| **City** | Ciudad dentro de un destino | Bariloche, Florence |
+
+```mermaid
+flowchart TD
+  Region --> Destination
+  Destination --> City1[City]
+  Destination --> City2[City]
+  Destination --> CityN[City ...]
+```
+
+Un **destination** siempre pertenece a **una** región. Una **city** siempre pertenece a **un** destination. Varias ciudades pueden compartir el mismo destino.
+
+<Info>
+  Otras pantallas del backoffice (por ejemplo **Accounts** o **Services**) pueden usar estas regiones, destinos y ciudades como referencia. Mantener la geografía actualizada evita inconsistencias en el resto del sistema.
+</Info>
+
+## Cómo acceder
+
+<Steps>
+  <Step title="Inicia sesión">
+    Entra a Rokit Backoffice con tu usuario de administrador.
+  </Step>
+  <Step title="Abre el menú lateral">
+    En la barra lateral izquierda, busca la sección de catálogo.
+  </Step>
+  <Step title="Selecciona Regions">
+    Haz clic en **Regions**.
+  </Step>
+</Steps>
+
+## Qué verás en pantalla
+
+La página **Regions** tiene tres zonas principales:
+
+1. **Encabezado** — Título **Regions** y botones de acción rápida.
+2. **Búsqueda** — Campo **Search** para filtrar el listado.
+3. **Listado de destinations** — Cada fila muestra un destino, su región asignada y, al expandirlo, sus ciudades.
+
+```mermaid
+flowchart TB
+  subgraph header ["Encabezado"]
+    direction LR
+    title["Regions"]
+    btnDest["Add New Destination"]
+    btnReg["Add New Region"]
+  end
+
+  subgraph search ["Búsqueda"]
+    searchField["Search by destination / city / region"]
+  end
+
+  subgraph list ["Listado de destinations"]
+    direction TB
+    rowHeader["Destination | Region"]
+    rowDest["Patagonia | South America"]
+    rowCity1["Bariloche"]
+    rowCity2["El Calafate"]
+    rowAdd["Add city..."]
+    rowDest --> rowCity1
+    rowDest --> rowCity2
+    rowDest --> rowAdd
+  end
+
+  header --> search --> list
+```
+
+## Acciones disponibles
+
+| Acción | Dónde se hace |
+| ------ | ------------- |
+| Crear una región | Botón **Add New Region** |
+| Crear un destino | Botón **Add New Destination** |
+| Renombrar un destino | Clic en el nombre del destino en el listado |
+| Cambiar la región de un destino | Selector **Region** en la fila del destino |
+| Ver ciudades de un destino | Clic en la flecha (chevron) de la fila |
+| Agregar o renombrar ciudades | Dentro del panel expandido del destino |
+| Buscar | Campo **Search** |
+
+<Warning>
+  En la versión actual no puedes **eliminar** regiones, destinos ni ciudades desde la interfaz, ni **renombrar** una región después de crearla. Solo está disponible la creación de regiones y la edición inline de destinos y ciudades.
+</Warning>
+
+## Mensajes y confirmaciones
+
+Cuando una acción se completa correctamente, verás un aviso breve en la parte inferior de la pantalla (toast), por ejemplo:
+
+- `Region created successfully`
+- `Destination created successfully`
+- `Destination renamed successfully`
+- `Region updated successfully`
+- `City added successfully`
+- `City renamed successfully`
+
+Si la pantalla no puede cargar los datos al abrirla, aparecerá el mensaje **We couldn't load the geography data. Please try again later.**
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Crear regiones" icon="plus" href="/backoffice/guides/regions/manage-regions">
+    Aprende a dar de alta una nueva región.
+  </Card>
+  <Card title="Gestionar destinos" icon="map-location-dot" href="/backoffice/guides/regions/manage-destinations">
+    Crea destinos y edita nombre o región asignada.
+  </Card>
+  <Card title="Gestionar ciudades" icon="city" href="/backoffice/guides/regions/manage-cities">
+    Agrega y renombra ciudades dentro de un destino.
+  </Card>
+  <Card title="Buscar registros" icon="magnifying-glass" href="/backoffice/guides/regions/search">
+    Filtra el listado por destino, ciudad o región.
+  </Card>
+</CardGroup>

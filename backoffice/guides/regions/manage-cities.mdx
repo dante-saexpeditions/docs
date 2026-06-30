@@ -1,0 +1,88 @@
+---
+title: "Gestionar ciudades"
+description: "Agregar y renombrar ciudades dentro de un destino"
+---
+
+Las **ciudades** son el nivel más específico de la geografía. Siempre pertenecen a un **destino** y se gestionan dentro del panel expandido de ese destino en la pantalla **Regions**.
+
+## Ver las ciudades de un destino
+
+<Steps>
+  <Step title="Localiza el destino">
+    En el listado de **Regions**, encuentra la fila del destino.
+  </Step>
+  <Step title="Expande la fila">
+    Haz clic en la flecha (chevron) de la fila. Se despliega la lista de ciudades existentes.
+  </Step>
+</Steps>
+
+Si el destino no tiene ciudades, solo verás la opción **Add city...** al final del panel.
+
+## Agregar una ciudad
+
+<Steps>
+  <Step title="Expande el destino">
+    Abre el panel del destino donde quieres agregar la ciudad.
+  </Step>
+  <Step title="Inicia la alta">
+    Haz clic en **Add city...** (icono +).
+  </Step>
+  <Step title="Escribe el nombre">
+    Aparece un campo con placeholder **Enter city name**. Escribe el nombre de la ciudad.
+
+    El nombre es **obligatorio**: no puede quedar vacío.
+  </Step>
+  <Step title="Confirma">
+    Confirma con **Enter** o con el icono de check (✓) verde.
+
+    Verás **Adding city...** y, al terminar, `City added successfully`. La ciudad queda en la lista del destino.
+  </Step>
+</Steps>
+
+<Tip>
+  Para agregar varias ciudades al mismo destino, repite el proceso: **Add city...** → nombre → confirmar.
+</Tip>
+
+## Renombrar una ciudad
+
+<Steps>
+  <Step title="Expande el destino">
+    Abre el panel del destino que contiene la ciudad.
+  </Step>
+  <Step title="Haz clic en el nombre de la ciudad">
+    Al pasar el cursor aparece un icono de lápiz. Haz clic para editar.
+  </Step>
+  <Step title="Escribe y confirma">
+    Escribe el nuevo nombre y confirma con **Enter** o haciendo clic fuera del campo.
+
+    Si el nombre queda vacío, verás una advertencia y no se guardará el cambio.
+  </Step>
+</Steps>
+
+Mientras se guarda verás **Saving...** junto a la ciudad. Al completarse aparece `City renamed successfully`.
+
+## Comportamiento en móvil y escritorio
+
+- En **escritorio**, cada ciudad aparece en una fila con efecto hover.
+- La edición inline funciona igual en ambos tamaños de pantalla.
+- Los botones de eliminar ciudad **no están visibles** en la versión actual.
+
+## Qué no puedes hacer hoy
+
+<AccordionGroup>
+  <Accordion title="Eliminar una ciudad">
+    La opción de borrar ciudades no está disponible en la interfaz. Si necesitas quitar una ciudad del catálogo, contacta al equipo de administración.
+  </Accordion>
+  <Accordion title="Mover una ciudad a otro destino">
+    No existe acción para reasignar una ciudad entre destinos. Deberías crear la ciudad en el destino correcto (cuando el flujo lo permita) o solicitar ayuda interna.
+  </Accordion>
+  <Accordion title="Crear una ciudad sin destino">
+    Siempre debes expandir un destino y usar **Add city...**. No hay alta de ciudades sueltas.
+  </Accordion>
+</AccordionGroup>
+
+## Buenas prácticas
+
+- Usa nombres oficiales o reconocibles para evitar duplicados (`Buenos Aires` vs `CABA`).
+- Completa primero la región y el destino; después agrega las ciudades que correspondan a ese lugar turístico.
+- Revisa el [buscador](/backoffice/guides/regions/search) antes de crear una ciudad nueva por si ya existe bajo otro destino.

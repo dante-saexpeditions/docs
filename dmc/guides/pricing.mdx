@@ -1,0 +1,86 @@
+---
+title: "Precios y periodos de validez"
+description: "Pestaña Validity Periods & Pricing para servicios regulares y hoteles"
+---
+
+La pestaña **Validity Periods & Pricing** muestra los periodos en los que aplica cada tarifa de la variante seleccionada. Es la pestaña activa por defecto al abrir el panel.
+
+## Estructura de un periodo
+
+Cada periodo se muestra como una tarjeta con cabecera y tabla de precios.
+
+### Cabecera del periodo
+
+| Elemento | Descripción |
+| -------- | ----------- |
+| **From:** | Fecha inicio del periodo |
+| **→** | Separador visual |
+| **To:** | Fecha fin del periodo |
+| **Special** | Icono estrella + texto **Special** si el periodo es especial |
+| Chip de estado | **Active** o **Inactive** |
+
+Los periodos se ordenan por fecha de inicio **descendente** (más recientes arriba).
+
+### Sin periodos
+
+| Título | Mensaje |
+| ------ | ------- |
+| **No pricing periods for this variant.** | **This variant has no validity periods defined.** |
+
+---
+
+## Servicios regulares (Tour, Transfer, Flight, Multiday)
+
+Tabla de precios por cantidad de pasajeros (**pax**).
+
+### Columnas
+
+`1 pax`, `2 pax`, `3 pax`, … hasta `10 pax`
+
+### Valores
+
+- Precio formateado con dos decimales (ej. `125.00`).
+- Guión **—** si no hay precio definido o el valor es cero.
+
+<Frame caption="Ejemplo conceptual — tabla regular por pax">
+| 1 pax | 2 pax | 3 pax | … | 10 pax |
+| ----- | ----- | ----- | - | ------ |
+| 120.00 | 95.00 | 80.00 | … | — |
+</Frame>
+
+---
+
+## Servicios Hotel
+
+Tabla de precios por **tipo de habitación** (4 columnas).
+
+### Encabezados de columna
+
+Formato: `{N} Adult` o `{N} Adults` + tipo entre paréntesis en minúsculas.
+
+| Columna ejemplo | Significado |
+| --------------- | ----------- |
+| `1 Adult (single)` | Habitación single, 1 adulto |
+| `2 Adults (double)` | Habitación double, 2 adultos |
+| `2 Adults (twin)` | Habitación twin |
+| `3 Adults (triple)` | Habitación triple |
+
+Etiquetas de tipo de habitación del sistema: **Single**, **Double**, **Twin**, **Triple**.
+
+### Valores
+
+Misma regla que servicios regulares: número con dos decimales o **—** si no aplica.
+
+---
+
+## Qué no puedes hacer
+
+- No puedes editar fechas, precios ni marcar periodos como special/inactive.
+- No puedes crear ni eliminar periodos desde la DMC App.
+
+Si un periodo aparece como **Inactive**, sigue visible en consulta pero indica que esa tarifa no está activa comercialmente.
+
+## Variantes add-on y hoteles
+
+- Los **add-on** usan la misma tabla regular por pax (no la de hotel).
+- Los **hoteles** usan siempre la tabla de cuatro tipos de habitación, aunque la pestaña de descripciones esté deshabilitada.

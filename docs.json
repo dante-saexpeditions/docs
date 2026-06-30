@@ -1,54 +1,131 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Rokitplace Docs",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#2F2F91",
+    "light": "#5353C1",
+    "dark": "#1C1C5F"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "/logo/rokit-circle.png",
   "navigation": {
-    "pages": [
+    "products": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "product": "Backoffice",
+        "description": "Manual para administradores de Rokit Backoffice",
+        "icon": "building",
+        "groups": [
+          {
+            "group": "Introducción",
+            "pages": ["backoffice/index", "backoffice/guides/overview"]
+          },
+          {
+            "group": "Primeros pasos",
+            "pages": ["backoffice/guides/login"]
+          },
+          {
+            "group": "Cuentas",
+            "pages": [
+              "backoffice/guides/accounts/overview",
+              "backoffice/guides/accounts/manage"
+            ]
+          },
+          {
+            "group": "Acuerdos",
+            "pages": [
+              "backoffice/guides/agreements/overview",
+              "backoffice/guides/agreements/manage"
+            ]
+          },
+          {
+            "group": "Servicios",
+            "pages": [
+              "backoffice/guides/services/overview",
+              "backoffice/guides/services/list",
+              "backoffice/guides/services/detail"
+            ]
+          },
+          {
+            "group": "Geografía",
+            "pages": [
+              "backoffice/guides/regions/overview",
+              "backoffice/guides/regions/manage-regions",
+              "backoffice/guides/regions/manage-destinations",
+              "backoffice/guides/regions/manage-cities",
+              "backoffice/guides/regions/search"
+            ]
+          },
+          {
+            "group": "Proveedores",
+            "pages": [
+              "backoffice/guides/providers/overview",
+              "backoffice/guides/providers/manage"
+            ]
+          }
+        ]
+      },
+      {
+        "product": "SDK",
+        "description": "Documentación técnica para desarrolladores",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "Introducción",
+            "pages": ["sdk/index", "sdk/overview"]
+          },
+          {
+            "group": "Referencia",
+            "pages": ["sdk/architecture", "sdk/entry-points"]
+          }
+        ]
+      },
+      {
+        "product": "DMC App",
+        "description": "Manual para usuarios de la aplicación DMC",
+        "icon": "map",
+        "groups": [
+          {
+            "group": "Introducción",
+            "pages": ["dmc/index", "dmc/guides/overview"]
+          },
+          {
+            "group": "Primeros pasos",
+            "pages": ["dmc/guides/login"]
+          },
+          {
+            "group": "Servicios",
+            "pages": [
+              "dmc/guides/my-services",
+              "dmc/guides/service-detail",
+              "dmc/guides/variants",
+              "dmc/guides/pricing",
+              "dmc/guides/descriptions"
+            ]
+          }
+        ]
+      },
+      {
+        "product": "QT",
+        "description": "Manual para Destination Experts y Community Managers",
+        "icon": "users",
+        "groups": [
+          {
+            "group": "Introducción",
+            "pages": ["qt/index"]
+          }
         ]
       }
     ],
     "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
+      "anchors": []
     }
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/rokit-circle.png",
+    "dark": "/logo/rokit-circle.png"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
+    "links": []
   },
   "contextual": {
     "options": [
@@ -63,10 +140,6 @@
     ]
   },
   "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    "socials": {}
   }
 }

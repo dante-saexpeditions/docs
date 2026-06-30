@@ -1,0 +1,106 @@
+---
+title: "Descripción general"
+description: "Qué es la DMC App, qué puedes hacer hoy y cómo está organizada"
+---
+
+**Rokit DMC** permite a tu empresa consultar los servicios de producción asignados a tu cuenta: tours, traslados, vuelos, multiday y hoteles, con el detalle de cada **variante** (tarifa/combinación comercial).
+
+## Alcance actual (solo lectura)
+
+| Puedes | No puedes (hoy) |
+| ------ | ---------------- |
+| Ver listado de servicios | Crear o editar servicios |
+| Filtrar y buscar servicios | Modificar variantes |
+| Abrir el detalle de un servicio | Cambiar precios o periodos |
+| Consultar precios por periodo de validez | Editar descripciones de itinerario |
+| Leer descripciones para el cliente | Gestionar usuarios desde la app |
+
+<Warning>
+  Toda la información mostrada es **consulta**. Si detectas un error, debes reportarlo al equipo que administra el catálogo en Backoffice.
+</Warning>
+
+## Tipos de servicio
+
+Cada servicio tiene un icono según su tipo. Los valores que puedes ver son:
+
+| Tipo | Uso habitual |
+| ---- | ------------ |
+| **Tour** | Excursiones y actividades |
+| **Transfer** | Traslados |
+| **Flight** | Vuelos |
+| **Multiday** | Programas de varios días |
+| **Hotel** | Alojamiento (precios por tipo de habitación) |
+
+## Navegación principal
+
+Tras iniciar sesión verás una barra superior con:
+
+| Elemento | Descripción |
+| -------- | ----------- |
+| Logo **Rokit** | Enlaza a `/secure/dashboard` |
+| **Dashboard** | Pantalla vacía por ahora |
+| **My Services** | Listado de servicios — **pantalla principal** |
+| Nombre de la cuenta DMC + avatar | Identificación de tu empresa |
+| **Log out** | Cierra sesión y vuelve al login |
+
+En móvil, el menú se abre con el icono de hamburguesa (**Open navigation menu** / **Close navigation menu**).
+
+## Flujo típico de consulta
+
+```mermaid
+flowchart LR
+  Login[Login] --> MyServices[My Services]
+  MyServices --> Detail[Detalle del servicio]
+  Detail --> Variant[Seleccionar variante]
+  Variant --> Pricing[Validity Periods and Pricing]
+  Variant --> Descriptions[Client Itinerary Descriptions]
+```
+
+<Steps>
+  <Step title="Inicia sesión">
+    Entra con email/contraseña o **Sign in with Google**.
+  </Step>
+  <Step title="Abre My Services">
+    Desde el menú superior, entra al listado de servicios.
+  </Step>
+  <Step title="Elige un servicio">
+    Haz clic en una fila para abrir su detalle.
+  </Step>
+  <Step title="Selecciona una variante">
+    En la columna izquierda, elige la variante que quieras consultar.
+  </Step>
+  <Step title="Revisa precios o descripciones">
+    Usa las pestañas del panel derecho según el tipo de servicio y variante.
+  </Step>
+</Steps>
+
+## Pantallas no disponibles
+
+Si accedes a una ruta aún no implementada (por ejemplo `/secure` justo después del login, o **Rokit Catalog** en el futuro), verás:
+
+- Título: **Page under construction**
+- Mensaje: **This section is not yet available. We are working to enable it soon.**
+- Botón: **Back to Dashboard**
+
+<Info>
+  Tras el login la app redirige a `/secure`, que hoy muestra esa pantalla. Ve directamente a **My Services** desde el menú superior.
+</Info>
+
+## Estados de carga
+
+Durante las peticiones al servidor aparece un overlay global con mensajes como:
+
+- `Authenticating user...` / `Authenticating with Google...`
+- `Loading service filters...` / `Loading services...`
+- `Loading service...` (al abrir un detalle)
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Iniciar sesión" icon="right-to-bracket" href="/dmc/guides/login">
+    Formulario de acceso y validaciones.
+  </Card>
+  <Card title="My Services" icon="briefcase" href="/dmc/guides/my-services">
+    Filtros, búsqueda y columnas del listado.
+  </Card>
+</CardGroup>

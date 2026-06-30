@@ -1,0 +1,69 @@
+---
+title: "Descripciones de itinerario"
+description: "Pestaña Client Itinerary Descriptions en variantes regulares"
+---
+
+La pestaña **Client Itinerary Descriptions** muestra el texto de itinerario orientado al **cliente final** para la variante seleccionada.
+
+<Warning>
+  Esta pestaña aparece **deshabilitada** (no clicable) en estos casos:
+  - Servicios tipo **Hotel**
+  - Variantes **Add-on** de servicios regulares
+
+  En esos casos solo puedes consultar **Validity Periods & Pricing**.
+</Warning>
+
+## Contenido de cada descripción
+
+Cada entrada se muestra como una tarjeta con cabecera y cuerpo.
+
+### Cabecera
+
+| Campo | Cuándo aparece |
+| ----- | -------------- |
+| **DAY** `{n}` | Servicios **Multiday** — número de día |
+| Rango horario | `{startTime} - {endTime}` si hay horas definidas |
+| Texto corto | Subtítulo en negrita (`shortText`) |
+
+### Cuerpo
+
+| Campo | Descripción |
+| ----- | ----------- |
+| Texto largo | Párrafo completo (`longText`), respeta saltos de línea |
+| **Breakfast** | Checkbox deshabilitado — incluye desayuno |
+| **Lunch** | Checkbox deshabilitado — incluye almuerzo |
+| **Dinner** | Checkbox deshabilitado — incluye cena |
+| **Overnight** | Checkbox deshabilitado — solo en **Multiday** |
+
+Los checkboxes son **solo lectura**: reflejan la configuración del servicio pero no se pueden modificar.
+
+## Orden de las descripciones
+
+Las entradas se ordenan por:
+
+1. Día ascendente (multiday)
+2. Orden interno ascendente dentro del mismo día
+
+## Sin descripciones
+
+| Título | Mensaje |
+| ------ | ------- |
+| **No descriptions for this variant.** | **This variant has no client itinerary entries.** |
+
+## Diferencia con notas internas
+
+En Backoffice existen notas visibles solo para Destination Experts (**Visible to DEs only. Never shown to the client.**). Esas notas **no aparecen** en la DMC App. Aquí solo ves el contenido de itinerario para cliente.
+
+## Flujo de consulta
+
+<Steps>
+  <Step title="Abre un servicio regular (no hotel)">
+    Desde **My Services**, elige un Tour, Transfer, Flight o Multiday.
+  </Step>
+  <Step title="Selecciona una variante no add-on">
+    Las variantes con badge **Add-on** no tienen esta pestaña.
+  </Step>
+  <Step title="Pulsa Client Itinerary Descriptions">
+    Revisa días, horarios, textos y comidas incluidas.
+  </Step>
+</Steps>
