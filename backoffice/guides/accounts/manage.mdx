@@ -1,0 +1,53 @@
+---
+title: "Gestionar cuentas"
+description: "Listado, detalle, usuarios y permisos"
+---
+
+## Listado de cuentas
+
+Desde **Accounts** en el menú lateral ves una tabla con **Name**, **Type**, **Status** y número de **Users**.
+
+| Filtro / acción | Descripción |
+| --------------- | ----------- |
+| **Search** | Busca por nombre o ID (parcial, sin distinguir mayúsculas) |
+| Filtro **Type** | Todos o un tipo concreto de cuenta |
+| Filtro **Status** | Todos, activas o inactivas |
+| **Create Account** | Abre el flujo de creación |
+
+Haz clic en una fila para abrir el detalle de la cuenta.
+
+## Crear o editar una cuenta
+
+En **New Account** (o **Edit** en una cuenta existente) gestionas:
+
+- Nombre, tipo y estado (solo en creación)
+- Email, teléfono y dirección de facturación
+- Regiones asignadas
+- Enlace de pago y logo (opcionales)
+
+Tras guardar una cuenta nueva, entras automáticamente a su detalle.
+
+## Estado de la cuenta
+
+En el detalle, la sección de estado muestra si la cuenta está **Active** o **Inactive**. Con **Make Inactive** / **Make Active** cambias el estado (con confirmación implícita vía loader).
+
+## Usuarios de la cuenta
+
+La tabla de usuarios lista las personas asociadas. Desde ahí:
+
+- **Add User** — crea un usuario (datos personales + primer permiso en un modal)
+- Clic en un usuario — abre su ficha
+
+### Ficha de usuario
+
+| Sección | Contenido |
+| ------- | --------- |
+| Datos personales | Nombre, apellido, email, teléfono — editables |
+| **Permissions & Roles** | Permisos por app: añadir, cambiar rol, **Grant Access** / **Revoke Access** |
+| **Agreements Pending** | Acuerdos pendientes de aceptación (solo consulta) |
+
+Al crear un usuario, tras rellenar datos personales debes elegir app y rol en el modal **Add Permission & Role**. Las cuentas no Internal solo pueden añadir permisos adicionales si el tipo lo permite.
+
+<Info>
+  **Revoke Access** desactiva el permiso; el usuario deja de poder usar esa aplicación. **Grant Access** lo restaura.
+</Info>

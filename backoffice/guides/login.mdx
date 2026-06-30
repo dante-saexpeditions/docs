@@ -1,0 +1,36 @@
+---
+title: "Iniciar sesión"
+description: "Acceso y cierre de sesión en Rokit Backoffice"
+---
+
+Para usar el Backoffice necesitas credenciales de administrador válidas en la aplicación **Backoffice**.
+
+## Acceso con email y contraseña
+
+<Steps>
+  <Step title="Abre la pantalla de login">
+    Al entrar a la aplicación verás el formulario de acceso.
+  </Step>
+  <Step title="Completa tus credenciales">
+    Introduce **Email** y **Password** y pulsa el botón de inicio de sesión.
+  </Step>
+  <Step title="Espera la autenticación">
+    Aparece el overlay `Authenticating user...`. Si las credenciales son correctas, entras al área segura.
+  </Step>
+</Steps>
+
+## Acceso con Google
+
+Puedes usar **Sign in with Google**. Se abre el flujo OAuth de Google; al completarlo verás `Authenticating with Google...` y, si todo es válido, accederás al área segura.
+
+## Errores de acceso
+
+Si el email o la contraseña no son válidos, verás un mensaje de error (toast). Corrige los datos e inténtalo de nuevo.
+
+<Info>
+  El enlace **Reset password** existe en pantalla pero **no está implementado** todavía.
+</Info>
+
+## Cierre de sesión
+
+Desde el menú lateral, pulsa **Log out**. La sesión se invalida y vuelves a la pantalla de login.

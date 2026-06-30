@@ -1,0 +1,38 @@
+---
+title: "Listado de servicios"
+description: "Búsqueda, filtros y acciones desde la tabla"
+---
+
+## Pantalla principal
+
+**Services** muestra el catálogo en tabla con columnas de nombre, última modificación, autor, origen, estado y acciones.
+
+**Create Service** inicia el alta de un servicio nuevo.
+
+## Filtros
+
+Los filtros se aplican al recargar datos desde el servidor:
+
+| Filtro | Opciones |
+| ------ | -------- |
+| **Type** | Todos o un tipo de servicio |
+| **City** | Todas o una ciudad del catálogo |
+| **Source** | All, Internal o DMC Managed |
+| **Status** | All, Active, Inactive o Archived (por defecto: Active) |
+
+**Search** filtra en cliente por nombre o código del servicio.
+
+## Ordenación
+
+Puedes ordenar por **Name** (A-Z / Z-A) o **Last Modified** (ascendente/descendente) desde los encabezados de columna.
+
+## Acciones por fila
+
+| Acción | Efecto |
+| ------ | ------ |
+| Abrir servicio | Clic en la fila → detalle |
+| Cambiar estado | Active ↔ Inactive |
+| **Archive** | Archiva servicio y variantes (confirmación) |
+| **Clone** | Duplica el servicio asignándolo a otro proveedor |
+
+El badge de origen distingue servicios **Internal** y **DMC Managed**.

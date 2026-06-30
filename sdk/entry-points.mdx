@@ -1,0 +1,59 @@
+---
+title: "Entry points"
+description: "Import paths and what each module is for"
+---
+
+All imports use **`@saexpeditions/sdk/<path>`**. The package root exports nothing by design.
+
+## Core modules
+
+| Entry point | Use when you need |
+| ----------- | ----------------- |
+| `@saexpeditions/sdk/shared` | Models, enums, DTOs, validation — domain types for any tier |
+| `@saexpeditions/sdk/data` | `CustomHttp`, `CacheService`, `LocalStorageService`, `StorageApiService`, `API_BASE_URL` |
+| `@saexpeditions/sdk/authentication` | `AuthApiService`, `authInterceptor`, `apiAuthGuard`, JWT helpers, `AUTH_SESSION_HANDLER` |
+| `@saexpeditions/sdk/errors` | `GlobalErrorHandler`, `AppError`, error factories (`loginError`, `operationFailed`, …) |
+| `@saexpeditions/sdk/sso` | Legacy SSO/cookie auth — prefer `authentication` for new work |
+
+## Shared subpaths (optional)
+
+Import from `@saexpeditions/sdk/shared` or a subpath for smaller bundles:
+
+| Subpath | Contents |
+| ------- | -------- |
+| `shared/models` | Entity interfaces |
+| `shared/enums` | App roles, statuses, service types, etc. |
+| `shared/dto` | Request/response shapes aligned with `rokit-api` |
+| `shared/dto/service/backoffice` | Service/variant DTOs for Backoffice |
+| `shared/dto/service/dmc` | Service DTOs for DMC App |
+| `shared/validation` | Validation messages and patterns |
+| `shared/types` | Shared TypeScript utilities |
+| `shared/firebase` | Firebase auth error helpers |
+
+<Info>
+  DTO folders group API contracts by domain (geography, account, agreement, service, provider, user). They describe **data shape**, not UI features.
+</Info>
+
+## Web modules (Angular)
+
+| Entry point | Use when you need |
+| ----------- | ----------------- |
+| `@saexpeditions/sdk/web` | Misc web services, guards, pipes, directives |
+| `@saexpeditions/sdk/web/loader` | `<sdk-loader>`, `LoaderService` |
+| `@saexpeditions/sdk/web/modal` | `ModalService`, alert/confirm/base modal |
+| `@saexpeditions/sdk/web/toast` | `<sdk-toast>`, toast service |
+| `@saexpeditions/sdk/web/icons` | `provideRokitIcons`, icon presets |
+| `@saexpeditions/sdk/web/theme` | `CoreColor`, `ThemeFill`, color types |
+| `@saexpeditions/sdk/web/forms` | Shared form helpers/types |
+
+## Typical app wiring
+
+```typescript
+// app.config.ts (conceptual)
+provide: API_BASE_URL → environment.apiUrl
+provide: AUTH_SESSION_HANDLER → app session service
+HTTP_INTERCEPTORS → authInterceptor, httpErrorInterceptor
+ErrorHandler → GlobalErrorHandler
+```
+
+Feature code in the app imports DTOs/enums from **`shared`** and calls the API through app-level services built on **`CustomHttp`**.

@@ -1,0 +1,101 @@
+---
+title: "Gestionar destinos"
+description: "Crear destinos, renombrarlos y cambiar la región asignada"
+---
+
+Un **destino** representa un lugar turístico dentro de una región. Es la fila principal del listado en **Regions** y puede contener una o más ciudades.
+
+## Crear un destino
+
+<Steps>
+  <Step title="Abre Regions">
+    Asegúrate de tener al menos una región creada. Si no, consulta [Gestionar regiones](/backoffice/guides/regions/manage-regions).
+  </Step>
+  <Step title="Haz clic en Add New Destination">
+    En el encabezado, pulsa **Add New Destination**.
+  </Step>
+  <Step title="Completa el modal Add New Destination">
+
+    | Campo | Obligatorio | Reglas |
+    | ----- | ----------- | ------ |
+    | **Destination Name** | Sí | Mínimo 3 caracteres, máximo 255 |
+    | **Region** | Sí | Debes elegir una región del listado |
+
+    El selector **Region** es buscable: escribe para filtrar entre las regiones existentes.
+
+    Placeholders de referencia: `Paris`, `Tokyo`, `New York`.
+  </Step>
+  <Step title="Confirma">
+    Pulsa **Add Destination**. Al guardarse, el destino aparece al inicio del listado con la región elegida y sin ciudades. Luego puedes [agregar ciudades](/backoffice/guides/regions/manage-cities).
+  </Step>
+</Steps>
+
+## Renombrar un destino (edición inline)
+
+No hace falta abrir un modal para cambiar el nombre.
+
+<Steps>
+  <Step title="Haz clic en el nombre">
+    En la fila del destino, haz clic sobre su nombre. Al pasar el cursor verás un icono de lápiz.
+  </Step>
+  <Step title="Escribe el nuevo nombre">
+    El campo se vuelve editable. Escribe el nombre actualizado (mínimo 3, máximo 255 caracteres).
+  </Step>
+  <Step title="Confirma el cambio">
+    Puedes confirmar de cualquiera de estas formas:
+
+    - Pulsar **Enter**
+    - Hacer clic fuera del campo (perder foco)
+    - Pulsar el icono de check (✓) verde
+
+    Si el nombre no cambió, la edición se cierra sin guardar.
+  </Step>
+  <Step title="Cancelar">
+    Pulsa **Escape** para descartar la edición y volver al nombre anterior.
+  </Step>
+</Steps>
+
+Mientras se guarda verás **Saving...** junto al nombre. Si la operación tiene éxito, aparece `Destination renamed successfully`.
+
+<Warning>
+  Si el nombre tiene menos de 3 o más de 255 caracteres, verás una advertencia y el cambio no se enviará.
+</Warning>
+
+## Cambiar la región de un destino
+
+Cada fila incluye un selector **Region** con icono de globo.
+
+<Steps>
+  <Step title="Abre el selector">
+    Haz clic en el selector **Region** de la fila del destino.
+  </Step>
+  <Step title="Busca y elige">
+    Escribe en **Search region...** para filtrar, luego selecciona la nueva región.
+  </Step>
+  <Step title="Espera la confirmación">
+    El cambio se guarda al seleccionar. Verás **Updating region...** y luego `Region updated successfully`.
+  </Step>
+</Steps>
+
+<Info>
+  Solo se guarda si eliges una región distinta a la actual. Seleccionar la misma región no dispara ninguna acción.
+</Info>
+
+## Expandir un destino
+
+Haz clic en la **flecha** (chevron) a la derecha de la fila para mostrar u ocultar la lista de ciudades. La flecha rota cuando el panel está abierto.
+
+En pantallas pequeñas el diseño puede apilar el nombre, la región y la flecha en dos filas; la funcionalidad es la misma.
+
+## Estado vacío
+
+Si aún no hay datos geográficos, verás:
+
+- Título: **No regions, destinations or cities found**
+- Mensaje: **You can add a region, destination or city to get started.**
+
+Usa **Add New Region** y **Add New Destination** para empezar.
+
+## Qué no puedes hacer hoy
+
+La eliminación de destinos **no está habilitada** en la interfaz actual, aunque el sistema tenga la lógica preparada. No verás el botón de papelera en la fila del destino.

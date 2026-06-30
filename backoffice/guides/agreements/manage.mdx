@@ -1,0 +1,46 @@
+---
+title: "Gestionar acuerdos"
+description: "Listado, detalle y ciclo de vida de versiones"
+---
+
+## Listado
+
+La pantalla **Agreements** muestra columnas **App**, **Title**, **Roles**, **Status**, **Published Version** y **Publish Date**.
+
+| Filtro | Descripción |
+| ------ | ----------- |
+| **Search** | Título o descripción |
+| **App** | Todas las apps o una concreta |
+| **Status** | Published, Scheduled o Archived |
+
+**Create Agreement** abre el formulario de alta. Un clic en la fila abre el detalle.
+
+## Información del acuerdo
+
+Al crear o editar defines:
+
+- **Title**
+- **App** (obligatorio en creación)
+- **Roles** aplicables
+- **Description**
+
+En modo lectura puedes pulsar **Edit** para modificar estos campos (salvo restricciones del backend sobre acuerdos ya publicados).
+
+## Versiones
+
+La tabla de versiones lista cada revisión con su número, estado, fechas y acciones.
+
+| Acción | Cuándo aplica |
+| ------ | ------------- |
+| **Add Version** | Subir PDF, indicar número de versión y fecha de inicio |
+| **Edit** | Modificar versión programada |
+| **Publish Now** | Publicar una versión programada |
+| **Preview** | Abrir el PDF en una pestaña nueva |
+| **Archive** | Retirar una versión publicada (confirmación requerida) |
+| **Delete** | Eliminar versión **programada** (confirmación requerida) |
+
+Al subir o actualizar un PDF, la interfaz muestra progreso (`Uploading version...`).
+
+<Info>
+  Los estados de versión visibles son **Scheduled**, **Published** y **Archived**. El estado del acuerdo en el listado se deriva de sus versiones.
+</Info>

@@ -1,0 +1,43 @@
+/* Navbar logo sizing */
+nav-logo img {
+  height: 1.75rem;
+  width: auto;
+}
+
+/* Footer: Powered by Rokit */
+#footer .rokit-powered-by,
+footer .rokit-powered-by {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgb(228 228 231 / 0.6);
+}
+
+.rokit-powered-by-text {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgb(113 113 122);
+}
+
+.rokit-powered-by-logo {
+  display: block;
+  height: 1.125rem;
+  width: auto;
+}
+
+.rokit-powered-by-logo--dark {
+  display: none;
+}
+
+html.dark .rokit-powered-by-logo--light {
+  display: none;
+}
+
+html.dark .rokit-powered-by-logo--dark {
+  display: block;
+}

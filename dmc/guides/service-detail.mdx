@@ -1,0 +1,74 @@
+---
+title: "Detalle de servicio"
+description: "Cabecera, breadcrumb y disposición de variantes y panel de detalle"
+---
+
+Al abrir un servicio desde **My Services** entras al detalle en `/secure/my-services/service/:serviceId`.
+
+## Breadcrumb
+
+```
+My Services  →  {Nombre del servicio}
+```
+
+- **My Services** vuelve al listado.
+- Mientras carga el servicio, el segundo nivel puede mostrar **Service Detail**.
+
+## Cabecera del servicio
+
+| Elemento | Contenido |
+| -------- | --------- |
+| Título | Nombre del servicio |
+| Avatar | Icono según tipo (Tour, Hotel, etc.) |
+| Código | Código interno del servicio |
+| Ubicación | Pin + `{Destination} - {City}` |
+| Duración | Solo servicios **Multiday**: icono calendario + `{N} Days` |
+| Estado | Chip **Active**, **Inactive** o **Archived** |
+
+<Info>
+  Existe un formulario de **Service Details** (Type, Name, Destination, City, Notes, Stars, Days) en el código, pero **no se muestra** en la pantalla actual. La información de servicio visible es la de la cabecera.
+</Info>
+
+## Disposición de la pantalla
+
+En pantallas grandes la vista se divide en dos columnas:
+
+```mermaid
+flowchart LR
+  subgraph left [Columna izquierda]
+    VL[Variants — lista lateral]
+  end
+  subgraph right [Columna derecha]
+    VP[Panel de la variante seleccionada]
+  end
+  VL --> VP
+```
+
+| Zona | Contenido |
+| ---- | --------- |
+| **Izquierda** | Lista **Variants** con búsqueda y filtro de archivadas |
+| **Derecha** | Panel de detalle de la variante seleccionada, o estado vacío |
+
+## Sin variante seleccionada
+
+Al entrar, **ninguna variante viene preseleccionada**. El panel derecho muestra:
+
+- Título: **No variant selected**
+- Mensaje: **Select a variant from the list to view its details.**
+
+Debes hacer clic en una variante de la lista para ver precios y descripciones.
+
+## Panel de variante (resumen)
+
+Cuando seleccionas una variante, el panel derecho incluye:
+
+1. **Cabecera de variante** — nombre, código y badge **Add-on** si aplica.
+2. **Pestañas**:
+   - **Validity Periods & Pricing** — siempre disponible.
+   - **Client Itinerary Descriptions** — deshabilitada para hoteles y variantes add-on regulares.
+
+Detalle en [Variantes](/dmc/guides/variants), [Precios](/dmc/guides/pricing) y [Descripciones](/dmc/guides/descriptions).
+
+## Volver al listado
+
+Usa el breadcrumb **My Services** o el enlace **My Services** del menú superior.

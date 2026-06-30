@@ -1,0 +1,33 @@
+---
+title: "Gestionar proveedores"
+description: "Listado, filtros y modal de alta/edición"
+---
+
+## Listado
+
+**Providers** muestra **Provider Name**, **Provider Type**, **Payment Terms** y **Status**.
+
+| Filtro | Descripción |
+| ------ | ----------- |
+| **Search** | Nombre (parcial, sin distinguir mayúsculas) |
+| **Type** | Todos o un tipo concreto |
+| **Status** | All, Active o Inactive |
+
+**Add Provider** abre el modal de creación. Un clic en la fila abre el mismo modal en modo edición.
+
+## Modal Provider Details
+
+Campos principales:
+
+| Campo | Notas |
+| ----- | ----- |
+| **Name** | Obligatorio |
+| **Type** | Define campos visibles |
+| **Code** | Solo proveedores Regular |
+| **Email** | Contacto |
+| **QuickBooks ID** | Referencia contable opcional |
+| **Active** | Estado del proveedor |
+| **Payment Terms** | Días de plazo (Regular) |
+| **Deposit** | Requerido, importe, tipo y días (Regular) |
+
+Guardar cierra el modal y actualiza el listado. Si hay error de API, el modal permanece abierto para corregir datos.

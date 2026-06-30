@@ -1,0 +1,83 @@
+---
+title: "Descripción general"
+description: "Alcance del Backoffice, navegación y módulos disponibles"
+---
+
+**Rokit Backoffice** es la aplicación web con la que los administradores gestionan cuentas, acuerdos legales, servicios del catálogo, geografía, proveedores y usuarios asociados a cada cuenta.
+
+## Alcance actual
+
+| Módulo | Estado |
+| ------ | ------ |
+| **Accounts** | Disponible — cuentas, usuarios y permisos |
+| **Agreements** | Disponible — acuerdos y versiones |
+| **Services** | Disponible — servicios, variantes, precios y descripciones |
+| **Regions** | Disponible — regiones, destinos y ciudades |
+| **Providers** | Disponible — proveedores y condiciones de pago |
+| **Home** | Placeholder — bienvenida sin métricas reales |
+| **Organization** | No implementado — pantalla en construcción |
+| **Parameters** | No disponible en el menú |
+| **Customers** | No disponible en el menú |
+| **Media** | No disponible en el menú |
+| **Payments** | No disponible en el menú |
+| **Transactions** | No disponible en el menú |
+
+<Warning>
+  Si abres una sección no implementada verás **Page under construction** con el botón **Back to Dashboard**.
+</Warning>
+
+## Navegación
+
+Tras iniciar sesión accedes al área segura con **barra lateral izquierda** (colapsable en escritorio, drawer en móvil) y contenido principal a la derecha.
+
+| Sección del menú | Contenido |
+| ---------------- | --------- |
+| Home | Bienvenida (deshabilitado en el menú) |
+| Organization, Accounts, Agreements, Parameters | Gestión organizacional |
+| Customers, Services, Regions, Providers, Media | Catálogo y operaciones |
+| Payments, Transactions | Finanzas (futuro) |
+
+En la parte inferior del menú puedes **cerrar sesión** (**Log out**).
+
+## Flujo general
+
+```mermaid
+flowchart LR
+  Login[Login] --> Secure[Área segura]
+  Secure --> Accounts[Accounts]
+  Secure --> Agreements[Agreements]
+  Secure --> Services[Services]
+  Secure --> Regions[Regions]
+  Secure --> Providers[Providers]
+  Accounts --> Users[Usuarios por cuenta]
+  Services --> Variants[Variantes del servicio]
+  Agreements --> Versions[Versiones del acuerdo]
+```
+
+## Convenciones de la interfaz
+
+- Los textos de botones, campos y mensajes están en **inglés**.
+- Las operaciones largas muestran un overlay de carga global (por ejemplo `Loading accounts...`).
+- Las acciones destructivas o irreversibles piden confirmación en un modal.
+- Los cambios exitosos suelen mostrarse con un toast en la parte inferior.
+
+<Tip>
+  Esta documentación describe **qué puedes hacer hoy** en cada módulo. Para tareas concretas, usa las guías del menú lateral de este manual.
+</Tip>
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Iniciar sesión" icon="right-to-bracket" href="/backoffice/guides/login">
+    Acceso con email/contraseña o Google.
+  </Card>
+  <Card title="Regions" icon="globe" href="/backoffice/guides/regions/overview">
+    Geografía del catálogo.
+  </Card>
+  <Card title="Accounts" icon="building-user" href="/backoffice/guides/accounts/overview">
+    Cuentas y usuarios.
+  </Card>
+  <Card title="Services" icon="briefcase" href="/backoffice/guides/services/overview">
+    Catálogo de servicios.
+  </Card>
+</CardGroup>

@@ -1,0 +1,60 @@
+---
+title: "Architecture"
+description: "Layers and boundaries between SDK and consumer apps"
+---
+
+## High-level picture
+
+```mermaid
+flowchart TB
+  subgraph apps [Consumer apps]
+    BO[rokit-bo]
+    DMC[rokit-dmc]
+    QT[rokit-qt]
+  end
+
+  subgraph sdk ["@saexpeditions/sdk"]
+    shared[shared]
+    data[data]
+    auth[authentication]
+    errors[errors]
+    web[web/*]
+  end
+
+  API[rokit-api]
+
+  BO --> sdk
+  DMC --> sdk
+  QT --> sdk
+  apps --> API
+```
+
+Each app wires the SDK in `app.config.ts` (API base URL, auth session handler, interceptors, `GlobalErrorHandler`, loader/toast roots). Feature pages and domain API services stay in the app.
+
+## SDK modules (by concern)
+
+| Layer | Entry point | Responsibility |
+| ----- | ----------- | -------------- |
+| **Domain** | `@saexpeditions/sdk/shared` | Models, enums, DTOs, validation — vocabulary shared with the API |
+| **HTTP** | `@saexpeditions/sdk/data` | `CustomHttp`, cache/local storage helpers, `API_BASE_URL` |
+| **Auth** | `@saexpeditions/sdk/authentication` | Login/refresh, JWT utils, `authInterceptor`, `apiAuthGuard` |
+| **Errors** | `@saexpeditions/sdk/errors` | `AppError`, factories, `GlobalErrorHandler`, HTTP error interceptor |
+| **UI** | `@saexpeditions/sdk/web/*` | Loader, modal, toast, icons, theme, forms helpers |
+| **Legacy** | `@saexpeditions/sdk/sso` | Cookie/SSO flow — superseded by API auth in current apps |
+
+## SDK vs app (example: Backoffice)
+
+| Lives in SDK | Lives in app (`rokit-bo`) |
+| ------------ | ------------------------- |
+| Generic auth, HTTP, errors | `TokenSessionService`, user/spinner state |
+| DTOs and enums for accounts, services, etc. | `AccountApiService`, `ServicesApiService`, … |
+| `<sdk-loader>`, `<sdk-toast>`, modal service | `<app-btn>`, `<app-spinner>`, pages, routes |
+| Component templates with `cs-*` classes | Theme CSS (`src/theme/components/*.css`) |
+
+The **`shared/dto`** tree mirrors API contracts (geography, accounts, agreements, services, …) including app-specific slices (e.g. backoffice vs DMC) without embedding UI logic.
+
+## Design principles
+
+- **One package, many entry points** — tree-shaking; import only what you need.
+- **SDK = generic; app = product** — no Backoffice/DMC screens inside the SDK.
+- **Styles in the client** — SDK components use semantic `cs-*` classes; each app supplies Tailwind/`@apply` theme files.

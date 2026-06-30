@@ -1,55 +1,65 @@
-# Mintlify Starter Kit
+# Rokitplace Docs
 
-Use the starter kit to get your docs deployed and ready to customize.
+Portal de documentación de **Rokitplace**, construido con [Mintlify](https://mintlify.com). POC multi-producto: un solo sitio, cuatro audiencias separadas por **Products** en la navegación.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Productos
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+| Product | Audiencia | Estado |
+| ------- | --------- | ------ |
+| [Backoffice](/backoffice/index) | Administradores | Manual completo v1 (módulos implementados) |
+| [SDK](/sdk/index) | Desarrolladores | Overview, arquitectura y entry points |
+| [DMC App](/dmc/index) | Usuarios DMC | My Services, variantes, precios y descripciones |
+| [QT](/qt/index) | DE / Community Managers | Placeholder |
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+## Estructura del repositorio
 
-## AI-assisted writing
+```text
+rokitplace-test-docs/
+├── docs.json
+├── index.mdx
+├── backoffice/
+│   ├── index.mdx
+│   └── guides/
+│       ├── overview.mdx
+│       ├── login.mdx
+│       ├── accounts/
+│       ├── agreements/
+│       ├── services/
+│       ├── regions/
+│       └── providers/
+├── sdk/
+│   ├── index.mdx
+│   ├── overview.mdx
+│   ├── architecture.mdx
+│   └── entry-points.mdx
+├── dmc/
+└── qt/
+```
 
-Set up your AI coding tool to work with Mintlify:
+## Backoffice — índice de guías
+
+| Grupo | Páginas |
+| ----- | ------- |
+| Introducción | Index, Descripción general |
+| Primeros pasos | Login |
+| Cuentas | Overview, Gestionar cuentas |
+| Acuerdos | Overview, Gestionar acuerdos |
+| Servicios | Overview, Listado, Detalle y variantes |
+| Geografía | Overview, Regiones, Destinos, Ciudades, Búsqueda |
+| Proveedores | Overview, Gestionar proveedores |
+
+Fuente funcional: `rokit-bo/src/app/pages/secure/`.
+
+## Desarrollo local
 
 ```bash
-npx skills add https://mintlify.com/docs
-```
-
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the [AI tools guides](/ai-tools) for tool-specific setup.
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
 npm i -g mint
-```
-
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
+cd rokitplace-test-docs
 mint dev
 ```
 
-View your local preview at `http://localhost:3000`.
+Abre `http://localhost:3000` y usa el selector de producto en la barra superior.
 
-## Publishing changes
+## Publicar
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+Conecta el repo con Mintlify (GitHub App). Los pushes a la rama configurada despliegan automáticamente.
